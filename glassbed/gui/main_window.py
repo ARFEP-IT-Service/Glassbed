@@ -28,7 +28,7 @@ from .icons import app_icon
 from .tray import TrayController
 from . import update_ui
 from .update_ui import UpdateBanner, UpdateController
-from .widgets import CmykStripe, TonerBar, svg_pixmap
+from .widgets import CmykStripe, TonerBar
 from .worker import run_task
 
 
@@ -81,12 +81,6 @@ class MainWindow(QMainWindow):
         """(Re)build every widget. Called again after a language/theme change – same window."""
         wordmark = QLabel("Glassbed")
         wordmark.setObjectName("wordmark")
-        # the ARFEP logo next to the name – a mark only, it opens nothing
-        byline = QLabel()
-        byline.setObjectName("bylinelogo")
-        byline.setPixmap(svg_pixmap(brand.logo(theme.dark()), 18))
-        byline.setToolTip(brand.COMPANY)
-        byline.setAccessibleName(brand.COMPANY)
         self.tab_buttons = QButtonGroup(self)
         scan_tab_btn = QPushButton(tr("Scan"))
         print_tab_btn = QPushButton(tr("Print"))
@@ -132,7 +126,6 @@ class MainWindow(QMainWindow):
         head.setContentsMargins(20, 0, 20, 0)
         head.setSpacing(6)
         head.addWidget(wordmark)
-        head.addWidget(byline, 0, Qt.AlignmentFlag.AlignBottom)
         head.addSpacing(24)
         head.addWidget(scan_tab_btn)
         head.addWidget(print_tab_btn)
